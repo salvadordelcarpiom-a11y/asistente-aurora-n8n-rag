@@ -275,7 +275,7 @@ Probé *"¿Tienen local a la calle en Rosario?"*, una pregunta que el documento 
 
 ![Respuesta equivocada antes del control](capturas/10-prueba-rosario-antes.png)
 
-Lo resolví con el **control de cobertura** dentro del nodo *Interpretar decisión del agente* (secciones 2 y 7): si el agente quiere responder pero ninguna palabra de contenido de la pregunta aparece en el documento de la tienda, el caso se deriva con ticket. Volví a probar desde el formulario con la versión corregida:
+Lo resolví con el **control de cobertura** dentro del nodo *Interpretar decisión del agente* (secciones 2 y 7): si el agente quiere responder pero ninguna palabra de contenido de la pregunta aparece en el documento de la tienda, el caso se deriva con ticket. Volví a probar con la versión corregida, mandando cada consulta al webhook del formulario (es el mismo POST que hace `formulario.html`):
 
 | Pregunta | Resultado |
 |---|---|

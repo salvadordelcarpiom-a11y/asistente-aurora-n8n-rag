@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda Aurora - Contacto</title>
+<style>
+  :root { --ink:#1f2430; --muted:#5d6678; --line:#dfe3ec; --brand:#7a3ff2; --brand-dark:#5b27c4; --bg:#f6f4fb; --ok:#14663b; --okbg:#e6f6ec; --warn:#8a5300; --warnbg:#fff3de; --bad:#9b1c1c; --badbg:#fdeaea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:18px 24px; }
+  header .logo { font-weight:700; font-size:20px; letter-spacing:.3px; color:var(--brand-dark); }
+  header .logo span { color:var(--ink); font-weight:500; }
+  main { max-width:720px; margin:28px auto 60px; padding:0 18px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  p.lead { margin:0 0 22px; color:var(--muted); line-height:1.5; }
+  form, .panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:22px; }
+  label { display:block; font-size:14px; font-weight:600; margin:14px 0 6px; }
+  label small { font-weight:400; color:var(--muted); }
+  input, textarea, select { width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:9px; font:inherit; background:#fff; }
+  input:focus, textarea:focus, select:focus { outline:2px solid #cdb8ff; border-color:var(--brand); }
+  textarea { min-height:110px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:560px){ .row { grid-template-columns:1fr; } }
+  button.send { margin-top:18px; width:100%; background:var(--brand); color:#fff; border:0; padding:13px; border-radius:10px; font-size:16px; font-weight:600; cursor:pointer; }
+  button.send:hover { background:var(--brand-dark); }
+  button.send:disabled { opacity:.6; cursor:wait; }
+  .examples { margin-top:10px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+  .examples button { border:1px solid var(--line); background:#faf9fd; border-radius:999px; padding:6px 11px; font-size:13px; cursor:pointer; color:var(--ink); }
+  .examples button:hover { border-color:var(--brand); }
+  #resultado { margin-top:22px; display:none; }
+  .answer { border-radius:12px; padding:16px 18px; line-height:1.55; border:1px solid; }
+  .answer.respondido { background:var(--okbg); border-color:#b7e3c8; color:#0d4a2a; }
+  .answer.derivado, .answer.error_tecnico { background:var(--warnbg); border-color:#f1d6a4; color:#5a3700; }
+  .answer.entrada_invalida, .answer.sin_conexion { background:var(--badbg); border-color:#f3bcbc; color:#7a1414; }
+  .answer .tag { display:inline-block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px; }
+  .meta { margin-top:10px; font-size:13px; color:var(--muted); }
+  details { margin-top:14px; }
+  summary { cursor:pointer; font-size:13px; color:var(--muted); }
+  pre { background:#12151c; color:#d8def0; padding:14px; border-radius:10px; overflow:auto; font-size:12.5px; margin:10px 0 0; }
+  .config { margin-top:16px; font-size:13px; color:var(--muted); }
+  .config select { width:auto; display:inline-block; padding:6px 8px; font-size:13px; }
+</style>
+</head>
+<body>
+<header><div class="logo">AURORA <span>· tienda online</span></div></header>
+<main>
+  <h1>¿En qué te podemos ayudar?</h1>
+  <p class="lead">Escribinos tu consulta sobre envíos, cambios, pagos o pedidos. Te respondemos al instante con nuestro asistente virtual y, si hace falta, una persona del equipo sigue tu caso.</p>
+
+  <form id="form" autocomplete="off">
+    <div class="row">
+      <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" value="Lucía Fernández" required></div>
+      <div><label for="email">Email</label><input id="email" name="email" type="text" value="lucia@example.com"></div>
+    </div>
+    <label for="pedido">Número de pedido <small>(opcional)</small></label>
+    <input id="pedido" name="pedido" placeholder="Ej.: A-1042">
+    <label for="mensaje">Tu consulta</label>
+    <textarea id="mensaje" name="mensaje" placeholder="Contanos qué necesitás"></textarea>
+    <div class="examples">
+      Probar con:
+      <button type="button" data-msg="¿Cuánto tarda el envío a Córdoba capital?">Envío a Córdoba</button>
+      <button type="button" data-msg="¿Puedo pagar con Mercado Pago y en cuotas?">Medios de pago</button>
+      <button type="button" data-msg="Quiero comprar al por mayor 200 remeras y necesito factura a nombre de mi empresa.">Compra mayorista</button>
+      <button type="button" data-msg="Me llegó la campera con el cierre roto.">Producto dañado</button>
+    </div>
+    <button class="send" id="enviar" type="submit">Enviar consulta</button>
+    <div class="config">
+      Conexión con n8n:
+      <select id="modo">
+        <option value="prod">Modo publicado (el workflow está Publicado en n8n)</option>
+        <option value="test">Modo prueba (hice clic en “Execute workflow” en el nodo Webhook)</option>
+      </select>
+    </div>
+  </form>
+
+  <div id="resultado" class="panel">
+    <div id="respuesta" class="answer"></div>
+    <div id="meta" class="meta"></div>
+    <details><summary>Ver respuesta técnica (JSON)</summary><pre id="json"></pre></details>
+  </div>
+</main>
+
+<script>
+  const BASE = "http://localhost:5678";
+  const RUTAS = { test: "/webhook-test/aurora-formulario", prod: "/webhook/aurora-formulario" };
+  const ETIQUETAS = {
+    respondido: "Respuesta del asistente",
+    derivado: "Derivado a una persona del equipo",
+    error_tecnico: "Problema técnico: caso derivado",
+    entrada_invalida: "Revisá tu mensaje",
+    sin_conexion: "Sin conexión con n8n"
+  };
+
+  document.querySelectorAll(".examples button").forEach(b =>
+    b.addEventListener("click", () => { document.getElementById("mensaje").value = b.dataset.msg; }));
+
+  function mostrar(estado, texto, metaTxt, json) {
+    document.getElementById("resultado").style.display = "block";
+    const r = document.getElementById("respuesta");
+    r.className = "answer " + estado;
+    r.innerHTML = "";
+    const tag = document.createElement("div"); tag.className = "tag"; tag.textContent = ETIQUETAS[estado] || estado;
+    const p = document.createElement("div"); p.textContent = texto;
+    r.append(tag, p);
+    document.getElementById("meta").textContent = metaTxt || "";
+    document.getElementById("json").textContent = json || "";
+  }
+
+  document.getElementById("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("enviar");
+    btn.disabled = true; btn.textContent = "Enviando...";
+    const datos = {
+      nombre: document.getElementById("nombre").value,
+      email: document.getElementById("email").value,
+      pedido: document.getElementById("pedido").value,
+      mensaje: document.getElementById("mensaje").value
+    };
+    const url = BASE + RUTAS[document.getElementById("modo").value];
+    try {
+      const resp = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
+      const txt = await resp.text();
+      let data; try { data = JSON.parse(txt); } catch (_) { data = null; }
+      if (!data || !data.estado) {
+        mostrar("sin_conexion", "n8n respondió, pero no con el formato esperado. Revisá que el workflow esté Publicado en n8n (o, en modo prueba, hacé clic primero en “Execute workflow” del nodo Webhook) y volvé a enviar.", "HTTP " + resp.status, txt);
+      } else {
+        let metaTxt = "HTTP " + resp.status;
+        if (data.ticket) metaTxt += "  ·  Ticket " + data.ticket + "  ·  Categoría: " + data.categoria + "  ·  Prioridad: " + data.prioridad;
+        mostrar(data.estado, data.respuesta, metaTxt, JSON.stringify(data, null, 2));
+      }
+    } catch (err) {
+      mostrar("sin_conexion", "No pude conectar con n8n en " + BASE + ". Revisá que n8n esté abierto y que el workflow esté Publicado (o, en modo prueba, que hayas hecho clic en “Execute workflow” del nodo Webhook justo antes de enviar).", "", String(err));
+    } finally {
+      btn.disabled = false; btn.textContent = "Enviar consulta";
+    }
+  });
+</script>
+</body>
+</html>

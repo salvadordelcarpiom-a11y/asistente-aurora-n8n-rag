@@ -1,6 +1,6 @@
 # Asistente Aurora: agente autónomo con RAG en n8n
 
-**Proyecto Final · AI Automation (Coderhouse)**
+**Proyecto Final · AI Automation (Coderhouse)**  
 **Autor:** Salvador del Carpio (@Salva)
 
 Armé un asistente de atención al cliente para una tienda online ficticia, **Tienda Aurora** (ropa y accesorios, Córdoba, Argentina). Recibe consultas por dos canales (un chat que simula WhatsApp y un formulario web), busca la respuesta en el documento de preguntas frecuentes de la tienda usando RAG, decide si contesta o si tiene que pasar el caso a una persona, y deja registrado un ticket cuando hace falta. Todo corre en mi computadora, con n8n y modelos locales de Ollama.
